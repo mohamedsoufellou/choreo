@@ -1,6 +1,6 @@
-# Binaries
-choreo
-choreo-*
+# Binaries (root only — do not match docs/images/choreo-logo.png etc.)
+/choreo
+/choreo-*
 *.exe
 
 # Build artifacts

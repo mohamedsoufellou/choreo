@@ -1,8 +1,6 @@
 <div align="center">
 
-# Choreo
-
-**Test your mobile app automatically — with AI help**
+<img src="docs/images/choreo-logo.png" alt="Choreo — AI-powered mobile app testing" width="700">
 
 Works on **Android**, **iOS**, and **Web**. One small program. No Java required.
 
