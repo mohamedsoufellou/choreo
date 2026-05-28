@@ -1,0 +1,7 @@
+---
+# Minimal Maestro/Choreo flow for a quick sanity check on iOS Simulator.
+# Uses the built-in Settings app (adjust for your real app bundle ID).
+
+- launchApp: com.apple.Preferences
+
+- assertVisible: Settings

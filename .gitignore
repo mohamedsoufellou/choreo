@@ -1,0 +1,75 @@
+# Binaries
+choreo
+choreo-*
+*.exe
+
+# Build artifacts
+bin/
+dist/
+build-release.sh
+build-dist.sh
+release.sh
+install.sh
+install-download.sh
+
+# Test coverage & profiling
+coverage.out
+coverage.html
+*.test
+*.out
+*.prof
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+pkg/cli/reports/
+reports/
+apks/
+CLAUDE.md
+.claude/
+
+# Dependencies
+web/studio/node_modules/
+node_modules/
+
+# Runtime / local data
+.choreo/
+.qoder/
+.license/
+studio-settings.json
+agent-usage-log.json
+notifications.json
+visual-regression.json
+flows/
+s/
+build/macos/
+
+# Cache (WDA builds, etc.)
+cache/
+
+# Generated at build time
+THIRD_PARTY_LICENSES
+
+# Local-only files
+BUILD_INSTRUCTIONS.md
+testdata/
+scripts/
+docs_local/
+research/
+
+# Internal planning / research files. Kept local to avoid creating
+# cross-repo backlinks via GitHub's automatic org/repo#N indexing.
+PLAN-*.md
+RESEARCH-*.md
+DOC-GAPS.md
+LANDING-DOC-UPDATES-*.md
+SAUCE-LABS-HOOKS.md
+ROADMAP.md

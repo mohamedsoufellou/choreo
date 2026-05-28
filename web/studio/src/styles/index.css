@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #1e1e1e;
+  color: #cccccc;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4f4f4f;
+}
+
+/* ── Panel ──────────────────────────────────────────────── */
+.panel {
+  @apply rounded-lg bg-surface-raised shadow-panel ring-1 ring-surface-border;
+}
+
+/* ── Section header (small caps label) ─────────────────── */
+.section-label {
+  @apply text-[10px] font-semibold uppercase tracking-widest text-ink-muted;
+}
+
+/* ── Status indicators ──────────────────────────────────── */
+.status-dot {
+  @apply h-1.5 w-1.5 rounded-full bg-ink-faint transition-colors;
+}
+.status-dot-live {
+  @apply bg-success-text shadow-[0_0_6px_rgba(137,209,133,0.45)];
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-all duration-150 select-none;
+}
+.btn:focus-visible {
+  @apply outline outline-1 outline-accent outline-offset-1;
+}
+.btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed;
+}
+.btn-ghost {
+  @apply btn text-ink-secondary hover:bg-surface-hover hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed;
+}
+.btn-danger {
+  @apply btn text-danger-text hover:bg-danger-muted disabled:opacity-40;
+}
+.btn-icon {
+  @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-muted transition-all duration-150 hover:bg-surface-hover hover:text-ink-secondary disabled:opacity-40;
+}
+
+/* ── Badge ──────────────────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-medium;
+}
+.badge-pass {
+  @apply badge bg-success-muted text-success-text;
+}
+.badge-fail {
+  @apply badge bg-danger-muted text-danger-text;
+}
+.badge-neutral {
+  @apply badge bg-surface-hover text-ink-secondary;
+}
+.badge-accent {
+  @apply badge bg-accent-muted text-accent-hover;
+}
+
+/* ── Input ──────────────────────────────────────────────── */
+.input {
+  @apply w-full rounded-md border border-surface-border bg-surface-raised px-3 py-1.5 text-sm text-ink
+    placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/40
+    transition-colors duration-150;
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.divider {
+  @apply border-t border-surface-border;
+}
+
+/* ── Tooltip ────────────────────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  @apply absolute left-1/2 -translate-x-1/2 -bottom-8 z-50 rounded-md bg-surface-raised px-2 py-1 text-[11px] text-ink-secondary whitespace-nowrap ring-1 ring-surface-border pointer-events-none;
+}
+
+/* ── Tap ripple ─────────────────────────────────────────── */
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.tap-ripple {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 122, 204, 0.65);
+  pointer-events: none;
+  animation: ripple 0.4s ease-out forwards;
+}
+
+/* ── Bot tap (more dramatic, longer-lived) ──────────────── */
+@keyframes botRipple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes botRippleInner {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.bot-tap {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.bot-tap::before,
+.bot-tap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.bot-tap::before {
+  border: 2px solid rgba(55, 148, 255, 0.85);
+  background: rgba(55, 148, 255, 0.12);
+  animation: botRipple 1.4s ease-out forwards;
+}
+.bot-tap::after {
+  inset: 16px;
+  background: radial-gradient(circle, rgba(55, 148, 255, 0.95) 0%, rgba(55, 148, 255, 0) 70%);
+  animation: botRippleInner 0.9s ease-out forwards;
+}
+
+/* Sweep animation for bot swipe overlay */
+@keyframes botSwipe {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.bot-swipe {
+  position: absolute;
+  pointer-events: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(55, 148, 255, 0), rgba(55, 148, 255, 0.95), rgba(55, 148, 255, 0));
+  box-shadow: 0 0 12px rgba(55, 148, 255, 0.6);
+  transform-origin: 0 50%;
+  animation: botSwipe 1.4s ease-out forwards;
+}
+
+/* ── Bot status pill (animated breathing) ───────────────── */
+@keyframes botBreathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(55, 148, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(55, 148, 255, 0);
+  }
+}
+.bot-breathing-dot {
+  animation: botBreathe 1.6s ease-out infinite;
+}
+
+@keyframes botScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.bot-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(120, 200, 255, 0.95), transparent);
+  box-shadow: 0 0 16px rgba(120, 200, 255, 0.55);
+  animation: botScan 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes botPendingPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.65;
+  }
+}
+.bot-pending-ring {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 210, 80, 0.95);
+  background: rgba(255, 210, 80, 0.12);
+  transform: translate(-50%, -50%);
+  animation: botPendingPulse 1.1s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+.bot-pending-label {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 36px));
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 210, 80, 0.45);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 235, 180, 0.95);
+  pointer-events: none;
+  z-index: 6;
+}
+.bot-back-hint {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(55, 148, 255, 0.45);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  animation: botPendingPulse 1.2s ease-in-out infinite;
+}
+
+/* Score number flash when it updates */
+@keyframes scoreFlash {
+  0% {
+    color: #3794ff;
+    transform: scale(1.1);
+  }
+  100% {
+    color: inherit;
+    transform: scale(1);
+  }
+}
+.score-flash {
+  animation: scoreFlash 0.5s ease-out;
+  display: inline-block;
+}
+
+/* Finding card slide-in */
+@keyframes findingIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.finding-enter {
+  animation: findingIn 0.28s ease-out;
+}
+
+/* Tip ticker subtle entrance */
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.tip-enter {
+  animation: tipIn 0.2s ease-out;
+}
+
+/* ── Transition utilities ───────────────────────────────── */
+.fade-in {
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,30 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - govet
+  exclusions:
+    rules:
+      - path: drivers/
+        linters:
+          - govet
+      - path: _test\.go
+        linters:
+          - govet
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+settings:
+  goimports:
+    local-prefixes:
+      - github.com/mohamedsoufellou/choreo
+
+issues:
+  exclude-use-default: false

@@ -1,0 +1,20 @@
+# Template: Full Checkout Flow
+# Customize: product, address, payment fields
+appId: com.example.shop
+---
+- launchApp
+- tapOn: "Shop"
+- tapOn: "Add to Cart"
+- tapOn: "Cart"
+- tapOn: "Checkout"
+- tapOn: "Address"
+- inputText: "123 Main St, City, 12345"
+- tapOn: "Continue"
+- tapOn: "Card Number"
+- inputText: "4242424242424242"
+- tapOn: "Expiry"
+- inputText: "12/28"
+- tapOn: "CVV"
+- inputText: "123"
+- tapOn: "Place Order"
+- assertVisible: "Order Confirmed"

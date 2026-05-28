@@ -1,0 +1,17 @@
+# Template: Form Validation
+# Customize: form fields, validation messages
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Submit" # Submit empty form
+- assertVisible: "required" # Check validation errors
+- tapOn: "Email"
+- inputText: "invalid-email"
+- tapOn: "Submit"
+- assertVisible: "valid email" # Check email validation
+- clearText
+- inputText: "valid@email.com"
+- tapOn: "Phone"
+- inputText: "1234567890"
+- tapOn: "Submit"
+- assertVisible: "Success"

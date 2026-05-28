@@ -1,0 +1,14 @@
+# Template: Onboarding / Signup Flow
+# Customize: field identifiers, validation messages
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Get Started"
+- tapOn: "Full Name"
+- inputText: "John Doe"
+- tapOn: "Email"
+- inputText: "john@example.com"
+- tapOn: "Password"
+- inputText: "SecurePass123!"
+- tapOn: "Create Account"
+- assertVisible: "Welcome, John"

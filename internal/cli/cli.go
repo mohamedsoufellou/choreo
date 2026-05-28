@@ -1,0 +1,182 @@
+// Package cli provides the command-line interface for choreo.
+package cli
+
+import (
+	"fmt"
+	"os"
+	"runtime"
+
+	"github.com/urfave/cli/v2"
+)
+
+// Build info — set at build time via -ldflags.
+var (
+	Version   = "1.1.0"
+	Commit    = "unknown"
+	BuildDate = "unknown"
+)
+
+// GlobalFlags are available to all commands.
+var GlobalFlags = []cli.Flag{
+	&cli.StringFlag{
+		Name:    "platform",
+		Aliases: []string{"p"},
+		Usage:   "Platform to run on (ios, android, web)",
+		EnvVars: []string{"MAESTRO_PLATFORM"},
+	},
+	&cli.StringFlag{
+		Name:    "device",
+		Aliases: []string{"udid"},
+		Usage:   "Device ID to run on (can be comma-separated)",
+		EnvVars: []string{"MAESTRO_DEVICE"},
+	},
+	&cli.StringFlag{
+		Name:    "driver",
+		Aliases: []string{"d"},
+		Usage:   "Driver to use: uiautomator2 or appium",
+		Value:   "uiautomator2",
+		EnvVars: []string{"MAESTRO_DRIVER"},
+	},
+	&cli.StringFlag{
+		Name:    "appium-url",
+		Usage:   "Appium server URL (for appium driver)",
+		Value:   "http://127.0.0.1:4723",
+		EnvVars: []string{"APPIUM_URL"},
+	},
+	&cli.StringFlag{
+		Name:    "caps",
+		Usage:   "Path to Appium capabilities JSON file",
+		EnvVars: []string{"APPIUM_CAPS"},
+	},
+	&cli.BoolFlag{
+		Name:    "verbose",
+		Usage:   "Enable verbose logging",
+		EnvVars: []string{"MAESTRO_VERBOSE"},
+	},
+	&cli.StringFlag{
+		Name:    "app-file",
+		Usage:   "App binary (.apk, .app, .ipa) to install before testing",
+		EnvVars: []string{"MAESTRO_APP_FILE"},
+	},
+	&cli.BoolFlag{
+		Name:  "no-ansi",
+		Usage: "Disable ANSI colors in output",
+	},
+	&cli.BoolFlag{
+		Name:    "no-app-install",
+		Usage:   "Skip app installation even if --app-file is provided",
+		EnvVars: []string{"MAESTRO_NO_APP_INSTALL"},
+	},
+	&cli.BoolFlag{
+		Name:    "no-driver-install",
+		Usage:   "Skip driver installation (UIAutomator2, WDA, DeviceLab)",
+		EnvVars: []string{"MAESTRO_NO_DRIVER_INSTALL"},
+	},
+	&cli.StringFlag{
+		Name:    "team-id",
+		Usage:   "Apple Development Team ID for WDA code signing (iOS)",
+		EnvVars: []string{"MAESTRO_TEAM_ID", "DEVELOPMENT_TEAM"},
+	},
+	&cli.StringFlag{
+		Name:    "wda-bundle-id",
+		Usage:   "Custom WDA bundle identifier for code signing (iOS)",
+		EnvVars: []string{"MAESTRO_WDA_BUNDLE_ID"},
+	},
+	&cli.StringFlag{
+		Name:    "start-emulator",
+		Usage:   "Start Android emulator with AVD name (e.g., Pixel_7_API_33)",
+		EnvVars: []string{"MAESTRO_START_EMULATOR"},
+	},
+	&cli.StringFlag{
+		Name:    "start-simulator",
+		Usage:   "Start iOS simulator by name or UDID (e.g., 'iPhone 15 Pro')",
+		EnvVars: []string{"MAESTRO_START_SIMULATOR"},
+	},
+	&cli.BoolFlag{
+		Name:    "auto-start-emulator",
+		Usage:   "Auto-start an emulator or simulator when no devices are connected",
+		EnvVars: []string{"MAESTRO_AUTO_START_EMULATOR"},
+	},
+	&cli.BoolFlag{
+		Name:    "shutdown-after",
+		Value:   true,
+		Usage:   "Shutdown emulators/simulators started by choreo after tests",
+		EnvVars: []string{"MAESTRO_SHUTDOWN_AFTER"},
+	},
+	&cli.IntFlag{
+		Name:  "boot-timeout",
+		Value: 180,
+		Usage: "Device boot timeout in seconds",
+	},
+	&cli.IntFlag{
+		Name:    "driver-start-timeout",
+		Value:   0,
+		Usage:   "Override driver start timeout in seconds (0 = use driver default — 30s for UIAutomator2 / DeviceLab Android, 90s for WDA iOS). Bump to 120+ for slow cloud farms (AWS Device Farm, low-end shared devices) where APK install + dex2oat takes >30s.",
+		EnvVars: []string{"MAESTRO_DRIVER_START_TIMEOUT"},
+	},
+}
+
+// Execute runs the CLI.
+func Execute() {
+	// Root app exposes the same flags as `choreo test` (global + test-specific).
+	allFlags := testCommand.Flags
+
+	cli.VersionPrinter = func(c *cli.Context) {
+		fmt.Printf("choreo %s\n", c.App.Version)
+		fmt.Printf("  Commit:  %s\n", Commit)
+		fmt.Printf("  Built:   %s\n", BuildDate)
+		fmt.Printf("  Go:      %s\n", runtime.Version())
+		fmt.Printf("  OS/Arch: %s/%s\n", runtime.GOOS, runtime.GOARCH)
+	}
+
+	versionCmd := &cli.Command{
+		Name:    "version",
+		Aliases: []string{"v"},
+		Usage:   "Print choreo version and build metadata",
+		Action: func(c *cli.Context) error {
+			cli.VersionPrinter(c)
+			return nil
+		},
+	}
+
+	app := &cli.App{
+		Name:      "choreo",
+		Usage:     "Choreo — Maestro-compatible UI test runner for mobile and web",
+		Version:   Version,
+		ArgsUsage: "<flow-file-or-folder>...",
+		Description: `Choreo executes Maestro flow files for automated testing
+of iOS, Android, and web applications.
+
+Examples:
+  # Run with default UIAutomator2 driver
+  choreo test flow.yaml
+  choreo test flows/ -e USER=test
+
+  # Run with Appium driver
+  choreo --driver appium test flow.yaml
+  choreo --driver appium --caps caps.json test flow.yaml
+
+  # Run on cloud providers
+  choreo --driver appium --appium-url "https://your-cloud-hub/wd/hub" --caps caps.json test flow.yaml
+
+  # Run in parallel on multiple devices
+  choreo --platform android test --parallel 2 flows/`,
+		Flags:  allFlags,
+		Action: testCommand.Action,
+		// Keep test command for backward compatibility
+		Commands: []*cli.Command{
+			versionCmd,
+			testCommand,
+			studioCommand,
+			mcpCommand,
+			wdaCommand,
+			scheduleCommand,
+		},
+	}
+
+	args := reorderFlowArgsAfterVerb(os.Args)
+	if err := app.Run(args); err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		os.Exit(1)
+	}
+}

@@ -1,0 +1,12 @@
+# Template: Search and Filter
+# Customize: search field, filter options, expected results
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Search"
+- inputText: "query term"
+- pressKey: Enter
+- assertVisible: "results" # Verify results appear
+- tapOn: "Filter"
+- tapOn: "Price: Low to High"
+- assertVisible: "Sorted"

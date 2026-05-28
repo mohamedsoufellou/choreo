@@ -1,0 +1,11 @@
+# Template: Login Flow
+# Customize: app package/bundle ID, username/password fields, credentials
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Email" # Adjust to your login field identifier
+- inputText: "user@example.com"
+- tapOn: "Password"
+- inputText: "password123"
+- tapOn: "Sign In" # Adjust to your login button text
+- assertVisible: "Welcome" # Verify successful login

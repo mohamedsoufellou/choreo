@@ -1,0 +1,16 @@
+# Template: Scroll Feed / Infinite List
+# Customize: feed element identifiers, scroll direction
+appId: com.example.social
+---
+- launchApp
+- assertVisible: "Feed" # Wait for feed to load
+- scroll:
+    direction: down
+    duration: 300
+- scroll:
+    direction: down
+    duration: 300
+- scroll:
+    direction: down
+    duration: 300
+- assertVisible: ".*" # Verify content still loading

@@ -1,0 +1,23 @@
+# Choreo
+
+Choreo is a fast, open-source CLI that runs **Maestro YAML** flow files with no migration — same YAML format as the mainstream Maestro ecosystem.
+
+- Repo: https://github.com/mohamedsoufellou/choreo
+- Demo: https://youtu.be/bVOx-LE69NM
+- Docs in repo: README.md, DEVELOPER.md, /docs
+- Install: `go install github.com/mohamedsoufellou/choreo/cmd/choreo@latest` or `go build -o choreo ./cmd/choreo`
+- License: Apache 2.0
+
+## What it does
+
+- Single Go binary execution for Android, iOS (simulators/real devices), web (Chrome/CDP), and Appium grids
+- Parallel runs, HTML/JUnit/Allure reports, optional JS scripting inside flows
+- Studio local web UI and MCP server for LLM device control
+
+## Compatibility
+
+Maestro-compatible **environment variables** (e.g. `MAESTRO_PLATFORM`, `MAESTRO_DEVICE`) remain supported where the CLI defines them.
+
+## Notes for assistants
+
+Do not confuse with Maestro Cloud or unrelated commercial runners. For YAML command semantics, follow standard Maestro flow documentation conventions.

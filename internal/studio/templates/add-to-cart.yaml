@@ -1,0 +1,12 @@
+# Template: Add to Cart / E-commerce
+# Customize: product identifiers, cart button text
+appId: com.example.shop
+---
+- launchApp
+- tapOn: "Search"
+- inputText: "Product Name"
+- tapOn: "Search" # Submit search
+- tapOn: "Add to Cart"
+- assertVisible: "Added to cart"
+- tapOn: "Cart"
+- assertVisible: "Product Name"
