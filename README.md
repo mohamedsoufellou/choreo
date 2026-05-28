@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/choreo-logo.png" alt="Choreo — AI-powered mobile app testing" width="700">
+<img src="docs/images/choreo-logo.svg" alt="Choreo — AI-powered mobile app testing" width="680">
 
 Works on **Android**, **iOS**, and **Web**. One small program. No Java required.
 
