@@ -18,10 +18,10 @@ Works on **Android**, **iOS**, and **Web**. One small program. No Java required.
 This video shows everything: the app on your phone, the AI writing tests for you, and tests running automatically.
 
 <a href="https://youtu.be/bVOx-LE69NM">
-  <img src="https://img.youtube.com/vi/bVOx-LE69NM/maxresdefault.jpg" alt="Choreo demo — click to watch on YouTube" width="100%">
+  <img src="docs/images/studio-preview.png" alt="Choreo Studio — AI testing your app on a live device. Click to watch the demo video." width="100%">
 </a>
 
-**▶ [Watch on YouTube: https://youtu.be/bVOx-LE69NM](https://youtu.be/bVOx-LE69NM)**
+<p align="center"><strong>▶ <a href="https://youtu.be/bVOx-LE69NM">Watch the full demo on YouTube</a></strong></p>
 
 ---
 
