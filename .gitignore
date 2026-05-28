@@ -5,7 +5,7 @@ choreo-*
 
 # Build artifacts
 bin/
-dist/
+/dist/
 build-release.sh
 build-dist.sh
 release.sh
@@ -48,7 +48,7 @@ studio-settings.json
 agent-usage-log.json
 notifications.json
 visual-regression.json
-flows/
+/flows/
 s/
 build/macos/
 

@@ -1,0 +1,11 @@
+# Example: Login Flow
+# Customize: app package/bundle ID, username/password fields, credentials
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Email"
+- inputText: "user@example.com"
+- tapOn: "Password"
+- inputText: "password123"
+- tapOn: "Sign In"
+- assertVisible: "Welcome"

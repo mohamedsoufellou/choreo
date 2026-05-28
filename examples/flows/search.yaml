@@ -1,0 +1,11 @@
+# Example: Search Flow
+# Customize: search field, query, result identifiers
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Search"
+- inputText: "coffee"
+- pressKey: Enter
+- assertVisible: "Results"
+- tapOn: "First Result"
+- assertVisible: "Details"

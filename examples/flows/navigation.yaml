@@ -1,0 +1,15 @@
+# Example: Tab/Screen Navigation
+# Customize: tab names, screen identifiers
+appId: com.example.app
+---
+- launchApp
+- tapOn: "Home"
+- assertVisible: "Home Screen"
+- tapOn: "Profile"
+- assertVisible: "Profile Screen"
+- tapOn: "Settings"
+- assertVisible: "Settings"
+- back
+- assertVisible: "Profile Screen"
+- back
+- assertVisible: "Home Screen"
