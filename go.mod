@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	github.com/danielpaulus/go-ios v1.0.131
 	github.com/dop251/goja v0.0.0-20251201205617-2bb4c724c0f9
-	github.com/elazarl/goproxy v1.8.3
+	github.com/elazarl/goproxy v1.8.4
 	github.com/go-rod/rod v0.116.2
 	github.com/modelcontextprotocol/go-sdk v1.6.1
 	github.com/urfave/cli/v2 v2.27.7
