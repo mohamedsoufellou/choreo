@@ -3,7 +3,7 @@ module github.com/mohamedsoufellou/choreo
 go 1.25.0
 
 require (
-	github.com/danielpaulus/go-ios v1.0.131
+	github.com/danielpaulus/go-ios v1.1.0
 	github.com/dop251/goja v0.0.0-20251201205617-2bb4c724c0f9
 	github.com/elazarl/goproxy v1.8.3
 	github.com/go-rod/rod v0.116.2
@@ -30,7 +30,6 @@ require (
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
-	github.com/sirupsen/logrus v1.9.3 // indirect
 	github.com/xrash/smetrics v0.0.0-20240521201337-686a1a2994c1 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	github.com/ysmood/fetchup v0.2.3 // indirect
